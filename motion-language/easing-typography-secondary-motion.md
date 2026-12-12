@@ -16,6 +16,7 @@ Approved cubic Bézier presets:
 | Snap candidate A | `cubic-bezier(0.77, 0.14, 0.14, 0.77)` | Snappier movement; likely preferred candidate, not yet confirmed |
 | Snap candidate B | `cubic-bezier(0.77, 0.25, 0.25, 0.88)` | Alternative snap curve; retain until user confirms |
 | Fast start / deceleration | `cubic-bezier(0.10, 0.55, 0.23, 1.00)` | Rapid initial movement followed by a controlled settle |
+| Smooth acceleration / glide | `cubic-bezier(0.22, 0.65, 0.00, 1.00)` | User-added curve for a smooth, progressive movement that settles into its end state |
 
 Do not silently collapse the two snap candidates into one. Ask for confirmation only when the distinction materially affects a production decision. User may provide separate bounce/spring curves later.
 
@@ -69,3 +70,4 @@ Before delivery, verify:
 - 2026-12-12 — Added user-supplied easing presets and one-second easing-span rule.
 - 2026-12-12 — Added mandatory word-specific animation for multi-word focal text and character-specific animation for long text.
 - 2026-12-12 — Added explicit secondary-motion expectations: squash/compression, anticipation, follow-through, overlap, and controlled overshoot.
+- 2026-12-12 — Added user-supplied Smooth acceleration / glide preset: `cubic-bezier(0.22, 0.65, 0.00, 1.00)`.
