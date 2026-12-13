@@ -161,7 +161,7 @@ The rejected first pass used stick figures as decoration around static informati
 
 - **“AMD is now live on Entropy”** — character notices the AMD market appearing on a trading terminal and reacts to it.
 - **Perpetual market / trading** — character engages with the terminal and the market display responds to the interaction.
-- **15x leverage** — character deliberately grips and pulls a physical lever; show anticipation, body weight transfer, pull/contact, and follow-through.
+- **15x leverage** — character deliberately grips and pulls a physical lever; show anticipation, body weight transfer, grip/contact, pull, and follow-through.
 - **$100 margin → $1,500 position** — character uses a small input/control to move or command a visibly larger position object; communicate scale through physical interaction rather than a static comparison card.
 - **Risk warning** — market movement destabilizes the character's stance; show a clear balance loss, corrective step/recoil, and recovery. Do not invent additional financial figures or imply a guaranteed liquidation outcome.
 - **Ending** — resolve the action back to the AMD market on Entropy without reverting to a slideshow.
@@ -171,7 +171,6 @@ The rejected first pass used stick figures as decoration around static informati
 ## 10. Research change log
 
 - 2026-12-13 — Added external stick-figure tutorials, foundational animation references, walk-cycle material, and official Remotion API documentation. Converted the research into production rules and explicit direction for the AMD stickman rebuild. This documents the research and adoption; it does not claim the replacement animation has been implemented or visually approved.
-
 
 ## 11. Character identity, staging zones, and action differentiation
 
@@ -220,10 +219,39 @@ The next rebuild introduced a designed hoodie-wearing character with a consisten
 The new render is a technical WIP, not a claim of final approval. It is 1920×1080, 24 fps, 677 frames (28.208 seconds); the existing voiceover and original AMDOpening composition are retained. The preview must still be judged for acting quality, contact clarity, timing, and visual finish at normal playback speed. Do not mark the animation final until those checks pass.
 
 
-## 2026-12-13 — Integrated motion design and art-direction standard
+## 13. Integrated motion design and art-direction standard
 
 The stick-figure guide now works alongside the broader [Motion Design System](motion-design-system.md). Character design and animation must be art-directed within the complete frame, not treated as an isolated rigging problem.
 
 The existing user-approved composition constraints remain authoritative: centered composition, one focal mode at a time, no split-screen left-copy/right-graphic layouts, and no explanatory copy beside a focal chart or illustration. Character performance and product/typographic visual beats should be sequenced; concurrent character/prop visibility is allowed only when it forms one intentional physical interaction.
 
 The character still requires a consistent model sheet, clear silhouette, readable acting, contact, weight transfer, and differentiated action verbs. The complete design must also pass the thumbnail, squint, grayscale, alignment, negative-space, typography, collision, restraint, playback, continuity, and export checks in the Motion Design System.
+
+## 14. Audio-driven beat synchronization
+
+A scene timeline must be derived from the supplied voiceover, not divided into equal or visually convenient durations.
+
+1. Read the final approved narration and obtain actual speech timing. Prefer word-level timestamps from speech-to-text; use audible phrase boundaries and silence detection as a cross-check.
+2. Group words into semantic beats. A scene boundary should land on a phrase boundary that matches the visual idea, not merely at the midpoint of a sentence or an arbitrary frame count.
+3. Convert audio timestamps to frames using the composition fps: `frame = round(seconds × fps)`. Keep the frame rate explicit and use the same conversion consistently.
+4. Map the visual action to the phrase: anticipation can begin just before a key word, while the contact, reveal, or reaction should land on the spoken emphasis. Do not delay a visual reveal by a fixed number of frames in every scene.
+5. Re-time the key poses and local animation to the new scene duration. Never change scene boundaries without checking the pose arrays and any local-frame thresholds inside the scene.
+6. Set the composition duration to the actual audio duration rounded to the next frame. Do not leave a silent visual tail or cut off the final spoken phrase.
+7. Verify the full render against the audio at normal playback speed, then inspect every beat transition frame-by-frame. Lint, TypeScript, and a successful export are technical checks, not proof of synchronization.
+
+### AMD voiceover synchronization correction — 2026-12-13
+
+The first six-beat timing pass used fixed frame ranges and was visibly out of step with the supplied 27.952-second narration. The correction used measured phrase pauses from the audio and rebuilt the six scene ranges at 24 fps:
+
+| Beat | Narration | Start frame | End frame | Approx. start/end |
+| --- | --- | ---: | ---: | --- |
+| 1 | AMD is now live on Entropy | 0 | 62 | 0.000–2.583 s |
+| 2 | Trade AMD price movements through a perpetual market, up to 15× leverage | 62 | 205 | 2.583–8.542 s |
+| 3 | More market exposure with less initial margin | 205 | 295 | 8.542–12.292 s |
+| 4 | $100 at 15× represents a $1,500 position | 295 | 454 | 12.292–18.917 s |
+| 5 | Leverage magnifies losses; sharp price movements can put margin at risk | 454 | 605 | 18.917–25.208 s |
+| 6 | AMD, now available on Entropy | 605 | 671 | 25.208–27.958 s |
+
+The measured phrase boundaries were approximately 2.597, 8.520, 12.284, 18.915, and 25.222 seconds. The composition now renders 671 frames at 24 fps (27.958 seconds), matching the audio duration to the nearest frame. The original `AMDOpening` composition and audio file were left unchanged.
+
+The revised render is technically verified (lint, TypeScript, MP4 render, and ffprobe). Hosted preview: [AMD stickman — audio-sync revision](https://tmpfiles.org/dl/wUAkD084nSeS/entropy-stickman-audio-sync.mp4). This entry records the timing correction; it is not a claim of final visual approval.
