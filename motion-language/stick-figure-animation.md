@@ -171,3 +171,50 @@ The rejected first pass used stick figures as decoration around static informati
 ## 10. Research change log
 
 - 2026-12-13 — Added external stick-figure tutorials, foundational animation references, walk-cycle material, and official Remotion API documentation. Converted the research into production rules and explicit direction for the AMD stickman rebuild. This documents the research and adoption; it does not claim the replacement animation has been implemented or visually approved.
+
+
+## 11. Character identity, staging zones, and action differentiation
+
+### Character design is not optional
+
+A generic circle-head with bare line limbs is only a blocking proxy, not a finished character design. Before production, define a compact character model sheet:
+- Distinct head silhouette and hair/hat shape.
+- Facial identity: eye placement, brows, mouth, and a readable expression range.
+- Costume silhouette with at least two consistent identifying details (for example, jacket/hoodie shape, collar, headset, gloves, shoes, or a signature accent).
+- Stable body proportions, limb lengths, stroke hierarchy, and a restrained character palette.
+- Front/three-quarter/side readability where the camera or action requires it.
+
+The design must remain recognisable across poses. Do not mistake decorative detail for identity; silhouette, proportion, face, and costume carry the design.
+
+### Staging map before animation
+
+Every scene must have a planned composition map before keyframing:
+- Reserve a dedicated character/action zone and a separate information/prop zone.
+- Define a maximum character bounding box, prop interaction envelope, and text-safe area.
+- Keep the character silhouette, hands, props, and essential typography from intersecting unless the intersection is an intentional, readable contact.
+- Never place a character over the focal graphic merely because both fit inside the frame. Use spatial hierarchy and negative space.
+- When an action requires contact, bring the prop into the actor's reachable envelope or animate a clear approach. Do not fake interaction with a distant prop.
+
+### Every narration beat needs its own action verb
+
+Do not reuse a generic idle, point, reach, or bounce cycle across scenes. Write a beat/action table first. Each beat must have a distinct verb and physical objective (notice, turn, approach, tap, grip, pull, lift, brace, stumble, recover, present, etc.). Repeated cycles are permitted only when the story explicitly calls for repetition.
+
+For each action, author its own anticipation, execution/contact, reaction, and recovery. Change the character's centre of mass, support leg, torso angle, arm paths, head focus, and timing to fit the action. Do not simply swap labels or background graphics while replaying the same movement.
+
+### Contact and performance acceptance tests
+
+- **Reach test:** At the contact frame, the hand must visibly meet the control/prop; no implied interaction across empty space.
+- **Weight test:** A forceful action must visibly recruit the feet, knees, pelvis, and torso, not only rotate the arm.
+- **Reaction test:** A market event must cause a readable character response; the reaction should have a cause, direction, and recovery.
+- **Silhouette test:** The action must read in a single-colour silhouette at delivery size.
+- **Separation test:** Character, focal graphic, and labels must have clear spatial ownership; no accidental overlap or collisions.
+- **Uniqueness test:** Scrub adjacent scenes and confirm that the pose path and action objective are meaningfully different, not a repeated cycle with different text.
+- **Character-removal test:** If removing the character changes nothing about the scene's meaning, the acting is still decorative.
+
+A rendered file, successful lint, and passing TypeScript are technical checks only. They do not establish that character acting, contact, staging, or visual quality have passed review.
+
+## 12. 2026-12-13 — AMD rebuild corrections and new production gates
+
+The next rebuild introduced a designed hoodie-wearing character with a consistent hair silhouette, face, headset detail, costume palette, and sneaker shape. The character was moved into a dedicated left-side performance zone; the market/typography graphics occupy a separate right-side zone. Scene actions use separate pose sequences for discovery, market interaction, leverage pull, scale/position example, risk stumble/recovery, and final presentation. The leverage control was moved into the actor's reachable envelope rather than remaining distant inside the information panel.
+
+The new render is a technical WIP, not a claim of final approval. It is 1920×1080, 24 fps, 677 frames (28.208 seconds); the existing voiceover and original AMDOpening composition are retained. The preview must still be judged for acting quality, contact clarity, timing, and visual finish at normal playback speed. Do not mark the animation final until those checks pass.
