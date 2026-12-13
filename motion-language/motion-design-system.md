@@ -21,7 +21,7 @@ For the AMD / Entropy explainer, the selected direction is **editorial trading i
 Every frame is a composition, not a UI screenshot:
 - Exactly one primary focal point per shot.
 - Hierarchy is controlled by size, contrast, colour, then position.
-- Use asymmetric balance and deliberate negative space; do not centre everything by default.
+- Preserve the user's established centered composition rule. Use negative space around the centered focal point; do not introduce split-screen or left-copy/right-graphic layouts.
 - Use a 12-column landscape grid, 100px outer margins, and a 24px gutter as the default 1920×1080 starting point. Break the grid only with intent.
 - Keep essential text and focal content inside safe margins.
 - Use typography as a graphic object: deliberate scale, line breaks, tracking, alignment, and optical spacing.
@@ -65,9 +65,9 @@ A character is a designed visual asset, not a primitive rig:
 ## 6. Shot composition and staging
 
 Use a clear frame map before keyframing:
-- Assign a dedicated character/action zone, focal graphic zone, and text-safe zone.
+- Keep each beat centered and use one focal mode at a time: character performance, product/interface visual, or typography. Do not display explanatory text beside a chart, graph, illustration, or other focal visual. Sequence these modes rather than placing them side by side.
 - Establish a single hero object or message per shot.
-- Use negative space to separate these roles.
+- Use negative space to isolate the active focal mode. Keep the composition centered and avoid split-screen staging.
 - Establish depth only when it clarifies the scene: background texture is ambient, supporting graphics are secondary, and the hero action is primary.
 - One camera move per beat. Do not combine push, pan, and rotation without a specific reason.
 - For 16:9, default to 5% safe margins; for vertical adaptations, restack the composition instead of cropping away important content.
@@ -152,9 +152,22 @@ Adopted: load fonts deterministically and wait for font readiness before renderi
 ## 11. Change log — 2026-12-13
 
 - Added a formal art-direction, composition, typography, colour, character, and quality-gate standard.
-- Applied the first visual-design pass to the AMD / Entropy composition: removed rounded information-card framing; introduced a graphite editorial frame, restrained grid, Space Grotesk display type, IBM Plex Mono metadata, consistent accent semantics, and footer/header framing.
+- Applied a second visual-design pass to the AMD / Entropy composition: removed rounded information-card framing; introduced a graphite editorial frame, restrained grid, Space Grotesk display type, IBM Plex Mono metadata, and semantic accent colours. Corrected the initial left-character/right-graphic layout to comply with the existing centered, one-focal-mode-at-a-time Creative Style Guide. Character beats are now staged separately from product/typographic beats; only intentional prop contact remains concurrent.
 - Existing character acting and voiceover retained; leverage handle moved closer to the actor's reach envelope.
 - Latest design-pass render: AMD / Entropy — editorial design pass  
   https://tmpfiles.org/dl/w2AlDGxCYLWn/entropy-design-pass.mp4
 - Technical status: TypeScript passed; ESLint passed with one stale disable-directive warning; 677 frames, 1920×1080, 24fps, 28.208 seconds.
-- Visual approval remains pending. This is a WIP design pass, not a final approved film.
+- The first left/right split composition was rejected as inconsistent with the existing user direction and is superseded. The centered sequential composition is the current WIP. Visual approval remains pending; this is not a final approved film.
+
+
+## 12. Existing Creative Style Guide constraints — priority rule
+
+The Motion Design System must never override explicit user decisions in the Notion Creative Style Guide. For this project, the following are non-negotiable:
+- Center the composition.
+- One focal mode at a time: typography OR product/interface visual OR character performance, except when the character is intentionally contacting a prop as one unified action.
+- Do not put explanatory copy beside a chart, graph, illustration, or other focal visual.
+- Do not use a split-screen left-copy/right-graphic layout.
+- Do not use crude generic SVG polylines as final market visuals. Build a deliberate, product-like trading interface or data visual.
+- Preserve continuity and parent/null choreography between beats.
+
+The first visual pass introduced a split character/graphic layout and is explicitly superseded. The centered revision sequences the character's discovery/action/reaction separately from the market and typographic visual beats.
