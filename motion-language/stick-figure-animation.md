@@ -218,3 +218,12 @@ A rendered file, successful lint, and passing TypeScript are technical checks on
 The next rebuild introduced a designed hoodie-wearing character with a consistent hair silhouette, face, headset detail, costume palette, and sneaker shape. The character was moved into a dedicated left-side performance zone; the market/typography graphics occupy a separate right-side zone. Scene actions use separate pose sequences for discovery, market interaction, leverage pull, scale/position example, risk stumble/recovery, and final presentation. The leverage control was moved into the actor's reachable envelope rather than remaining distant inside the information panel.
 
 The new render is a technical WIP, not a claim of final approval. It is 1920×1080, 24 fps, 677 frames (28.208 seconds); the existing voiceover and original AMDOpening composition are retained. The preview must still be judged for acting quality, contact clarity, timing, and visual finish at normal playback speed. Do not mark the animation final until those checks pass.
+
+
+## 2026-12-13 — Integrated motion design and art-direction standard
+
+The stick-figure guide now works alongside the broader [Motion Design System](motion-design-system.md). Character design and animation must be art-directed within the complete frame, not treated as an isolated rigging problem.
+
+The existing user-approved composition constraints remain authoritative: centered composition, one focal mode at a time, no split-screen left-copy/right-graphic layouts, and no explanatory copy beside a focal chart or illustration. Character performance and product/typographic visual beats should be sequenced; concurrent character/prop visibility is allowed only when it forms one intentional physical interaction.
+
+The character still requires a consistent model sheet, clear silhouette, readable acting, contact, weight transfer, and differentiated action verbs. The complete design must also pass the thumbnail, squint, grayscale, alignment, negative-space, typography, collision, restraint, playback, continuity, and export checks in the Motion Design System.
