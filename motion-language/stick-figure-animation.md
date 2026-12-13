@@ -121,3 +121,53 @@ A character action is not considered finished until:
 ## Change log
 
 - 2026-12-12 — Adopted Remotion 4.x frame-driven markup, editable timeline, and Studio iteration guidance as the foundation for a reusable stick-figure rig and animation workflow.
+
+## 9. External stick-figure and character-animation research
+
+Research reviewed on 2026-12-13. These are external learning references, distinct from the installed Remotion implementation skills above.
+
+### Primary learning resources
+
+- [StykAnimate — Your First Animation](https://www.youtube.com/watch?v=eJV8ykRndeo) (2026-09-15): practical stick-figure workflow covering posing/inverse kinematics, key poses for a jump, breakdowns, timing/easing, takeoff/airtime/landing, and camera/parallax.
+- [Alan Becker — 12 Principles of Animation](https://www.youtube.com/watch?v=uDqjIdI4bF4): visual breakdown of squash/stretch, anticipation, staging, pose-to-pose, follow-through/overlap, slow-in/slow-out, arcs, secondary action, timing, exaggeration, solid drawing, and appeal.
+- [Adobe — 12 Principles of Animation](https://www.adobe.com/creativecloud/animation/discover/principles-of-animation.html): written reference, particularly useful for the distinction between straight-ahead and pose-to-pose workflows and the role of follow-through/overlap.
+- [CBSE Animator curriculum — Basics of 2D Animation, Session Three](https://cbseacademic.nic.in/web_material/Curriculum25/publication/srsec/821_Animator_XI.pdf): structured walk-cycle reference and refinement sequence.
+- [Remotion interpolate()](https://www.remotion.dev/docs/interpolate), [spring()](https://www.remotion.dev/docs/spring), and [Easing](https://www.remotion.dev/docs/easing): official implementation references for deterministic frame-driven interpolation, spring timing, and easing.
+
+### Practical principles extracted
+
+1. **Block with readable key poses before adding detail.** Define anticipation, action/contact, and recovery/settle. Use breakdown poses to control the path between keys; do not ask interpolation to invent the acting.
+2. **Pose for silhouette and line of action.** At each key pose, the action should read when the figure is reduced to a simple black silhouette. Keep limbs separated enough to avoid tangencies and visual merges.
+3. **Preserve anatomy through the rig.** Use stable limb lengths and semantic joints. Inverse-kinematics-style endpoint posing can help keep a hand or foot attached to a target, but the shoulder, elbow, hip, and knee still need deliberate posing.
+4. **Make weight visible.** Move the pelvis/centre of mass before or with the action; bend the supporting knee; counter-rotate the torso; keep planted feet fixed during contact. A walk is not simply alternating leg angles.
+5. **Use the four walk-cycle landmarks.** Contact → down → passing → up, then mirror for the opposite step. The torso rises and falls with weight transfer; arms counter-swing; feet must not skate across the ground.
+6. **Make movement travel on motivated arcs.** Hands, head, pelvis, and props should follow controlled paths. Avoid mechanically straight-line joint travel where an arc is expected.
+7. **Separate timing from spacing.** Timing is how long an action takes; spacing is how far the pose travels between frames. Use holds to make intent readable, faster spacing for decisive action, and slower spacing into a settle. Do not solve every motion problem by changing duration.
+8. **Use overlap and follow-through selectively.** The pelvis/body leads; head, hands, feet, and props catch up. Different body parts should not all start and stop on the same frame. Secondary motion must reinforce the main action.
+9. **Exaggerate the force, not the anatomy.** A lever pull needs a visible wind-up, weight shift, grip/contact, pull, and recoil. A stumble needs a clear loss of balance and a recovery strategy. Avoid arbitrary bounce.
+10. **Stage one primary action at a time.** The environment and props should clarify what the character is doing, not compete with it. Camera movement should support the action and preserve readability.
+
+### Remotion translation
+
+- Author explicit pose data and breakdowns, then interpolate deterministically from useCurrentFrame(); use useVideoConfig().fps for seconds-to-frames conversions.
+- Keep standard easing spans at the project's approved one-second / 24-frame duration at 24 fps. Use the approved Bézier presets. Treat anticipation, contact, recovery, and follow-through as separately authored action phases, not as a reason to distort the standard easing span.
+- Use spring() only when elastic physical response is intended; do not default to spring/bounce for every landing or settle.
+- Keep frame subscriptions local to the components that need them. Use named editable units for major actions and props, while keeping decorative rig internals grouped.
+- Review at normal playback speed and frame-by-frame. Check silhouettes, joint continuity, foot contacts, weight shifts, arcs, overlaps, timing, and the full action-to-audio relationship.
+
+### Application to the AMD stickman explainer
+
+The rejected first pass used stick figures as decoration around static information cards. That is not an acceptable character-animation result. The replacement must make the character the subject and let actions carry the explanation:
+
+- **“AMD is now live on Entropy”** — character notices the AMD market appearing on a trading terminal and reacts to it.
+- **Perpetual market / trading** — character engages with the terminal and the market display responds to the interaction.
+- **15x leverage** — character deliberately grips and pulls a physical lever; show anticipation, body weight transfer, pull/contact, and follow-through.
+- **$100 margin → $1,500 position** — character uses a small input/control to move or command a visibly larger position object; communicate scale through physical interaction rather than a static comparison card.
+- **Risk warning** — market movement destabilizes the character's stance; show a clear balance loss, corrective step/recoil, and recovery. Do not invent additional financial figures or imply a guaranteed liquidation outcome.
+- **Ending** — resolve the action back to the AMD market on Entropy without reverting to a slideshow.
+
+**Acceptance gate:** If the character is removed and the scene still communicates exactly the same thing as a set of static cards, the character acting is not doing enough work. The performance must be understandable from pose, movement, contact, and reaction before supporting labels are added.
+
+## 10. Research change log
+
+- 2026-12-13 — Added external stick-figure tutorials, foundational animation references, walk-cycle material, and official Remotion API documentation. Converted the research into production rules and explicit direction for the AMD stickman rebuild. This documents the research and adoption; it does not claim the replacement animation has been implemented or visually approved.
